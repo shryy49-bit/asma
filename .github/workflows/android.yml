@@ -197,6 +197,9 @@ jobs:
           printf "window.WIRD_BUILD = %s;\nwindow.WIRD_STORE = true;\n" "$BUILD" > android/app/src/main/assets/public/js/update-config.js
           # 2) التطبيقات الجديدة لازم تستهدف Android 16 (API 36)
           sed -i -E 's/(compileSdkVersion *= *)[0-9]+/\136/; s/(targetSdkVersion *= *)[0-9]+/\136/' android/variables.gradle
+          # 2b) ميزة "الحماية التلقائية" في Google Play بتطلب minSdk 24 على الأقل
+          sed -i -E 's/(minSdkVersion *= *)[0-9]+/\124/' android/variables.gradle
+          grep -q "minSdkVersion *= *24" android/variables.gradle || { echo "::error::minSdkVersion was not set to 24"; exit 1; }
           echo "android.suppressUnsupportedCompileSdk=36" >> android/gradle.properties
           cat android/variables.gradle
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" >/dev/null || true
@@ -221,7 +224,7 @@ jobs:
           open(p, "w", encoding="utf8").write(s)
           print("release signing configured")
           PY
-          grep -n "targetSdk\|compileSdk" android/variables.gradle
+          grep -n "minSdk\|targetSdk\|compileSdk" android/variables.gradle
 
       - name: Play build - bundleRelease (AAB)
         if: steps.play.outputs.enabled == 'true'
