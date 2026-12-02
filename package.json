@@ -1,0 +1,22 @@
+{
+  "name": "tasneem-quran-app",
+  "version": "4.2.3",
+  "private": true,
+  "scripts": {
+    "check": "node --check js/i18n.js && node --check js/i18n-en.js && node --check js/updater.js && node --check js/app.js && node --check js/store.js && node --check js/quran.js && node --check js/tasneem-plus.js && node --check js/hifz-test.js && node --check js/recitation.js && node --check js/wird-features.js && node --check js/wird-v93.js && node --check js/i18n-en-wird93.js && node --check js/i18n-en-wird91.js && node --check js/cloud-sync.js && node --check js/account.js && node --check js/deeplink.js",
+    "build:web": "bash scripts/build-web.sh",
+    "deploy": "bash scripts/build-web.sh && npx firebase-tools deploy --only hosting,firestore:rules"
+  },
+  "dependencies": {
+    "@capacitor/core": "latest-7",
+    "@capacitor/android": "latest-7",
+    "@capacitor/local-notifications": "latest-7",
+    "@capacitor/geolocation": "latest-7",
+    "@capacitor/app": "latest-7",
+    "@capacitor/share": "latest-7",
+    "onnxruntime-web": "1.24.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest-7"
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mahmoudsherif.wird",
+      "sha256_cert_fingerprints": [
+        "64:A2:44:5B:0D:AD:B1:E5:60:64:E4:11:B9:31:28:AB:0D:DC:1B:45:C4:3B:3C:F6:59:4D:6F:BB:33:8C:5B:39"
+      ]
+    }
+  }
+]

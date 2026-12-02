@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B211B">
+<meta name="robots" content="noindex">
+<title>دعوة — نور القرآن</title>
+<link rel="icon" href="/icons/favicon.png">
+<style>
+  :root{--ink:#0B211B;--ink-2:#12332A;--ink-3:#1B4438;--gold:#C9A227;--gold-soft:#E4C86B;--txt:#F3EFE2;--dim:#B9C7BF}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%;background:linear-gradient(180deg,var(--ink),var(--ink-2));color:var(--txt);
+    font-family:Tajawal,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  body{display:flex;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom))}
+  .wrap{width:100%;max-width:440px;text-align:center}
+  .logo{width:84px;height:84px;border-radius:22px;margin:14px auto 12px;display:block;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  h1{font-size:23px;margin:6px 0 6px;color:var(--gold-soft)}
+  .sub{color:var(--dim);font-size:15px;line-height:1.7;margin:0 0 16px}
+  .card{background:var(--ink-3);border:1px solid rgba(228,200,107,.25);border-radius:16px;padding:14px;margin:14px 0}
+  .lbl{font-size:13px;color:var(--dim);margin-bottom:6px}
+  .code{font-size:34px;letter-spacing:7px;font-weight:800;color:var(--gold-soft);direction:ltr;user-select:all}
+  .btn{display:block;width:100%;padding:14px 16px;margin:10px 0;border-radius:14px;border:1px solid rgba(228,200,107,.35);
+    background:transparent;color:var(--txt);font-size:17px;font-weight:700;text-decoration:none;font-family:inherit;cursor:pointer}
+  .btn.gold{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#1a1405;border:0}
+  .btn small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+  .hint{font-size:13.5px;color:var(--dim);line-height:1.8;margin-top:18px}
+  .hint b{color:var(--gold-soft)}
+  .ok{color:#8fe3a8;font-size:13px;height:18px;margin-top:4px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="/icons/icon-192.png" alt="نور القرآن">
+  <h1 id="title">دعوة في تطبيق نور القرآن</h1>
+  <p class="sub" id="sub">افتح الدعوة في التطبيق، أو نزّله لو لسه معندكش.</p>
+
+  <div class="card" id="codeCard" hidden>
+    <div class="lbl">الكود</div>
+    <div class="code" id="code"></div>
+    <div class="ok" id="copied"></div>
+  </div>
+
+  <a class="btn gold" id="openApp" href="#">فتح في التطبيق<small>لو التطبيق عندك هيدخلك على طول</small></a>
+  <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.mahmoudsherif.wird">تحميل من Google Play</a>
+  <a class="btn" id="gh" href="https://github.com/shryy49-bit/asma/releases/latest">تحميل APK من GitHub</a>
+  <a class="btn" id="web" href="/">فتح نسخة الويب</a>
+
+  <p class="hint" id="hint">بعد ما تنزّل التطبيق، <b>افتح الرابط ده تاني</b> وهتدخل على طول. أو افتح التطبيق واكتب الكود من:<br><b id="path"></b></p>
+</div>
+<script>
+(function () {
+  var PKG = 'com.mahmoudsherif.wird';
+  var T = {
+    k: { title: 'دعوة لختمة جماعية 🤍', sub: 'اتدعيت تشارك في ختمة جماعية على تطبيق نور القرآن.', path: 'ورد اليوم ← ختمة جماعية ← انضمام بكود' },
+    r: { title: 'دعوة لغرفة تلاوة 🎧', sub: 'اتدعيت تسمع القرآن مع أصحابك في غرفة تلاوة على تطبيق نور القرآن.', path: 'ورد اليوم ← غرفة تلاوة ← انضمام بكود' },
+    p: { title: 'دعوة لتكون شريك ورد 🤍', sub: 'اتدعيت تكون شريك ورد على تطبيق نور القرآن.', path: 'ورد اليوم ← شريك ورد ← انضم بكود' }
+  };
+  var m = location.pathname.match(/\/j\/([krp])\/([A-Za-z0-9]{4,8})/i);
+  var t = m ? m[1].toLowerCase() : '', code = m ? m[2].toUpperCase() : '';
+  var $ = function (id) { return document.getElementById(id); };
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  if (t) {
+    $('title').textContent = T[t].title; $('sub').textContent = T[t].sub;
+    $('code').textContent = code; $('codeCard').hidden = false; $('path').textContent = T[t].path;
+    $('web').href = '/?join=' + t + '-' + code;
+    $('codeCard').addEventListener('click', function () {
+      try { navigator.clipboard.writeText(code).then(function () { $('copied').textContent = 'تم نسخ الكود'; }); } catch (e) {}
+    });
+  } else {
+    $('openApp').hidden = true; $('hint').hidden = true;
+  }
+
+  function intentUrl(fallback) {
+    return 'intent://j/' + t + '/' + code + '#Intent;scheme=wird;package=' + PKG +
+      ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
+  }
+  if (t) {
+    var store = 'https://play.google.com/store/apps/details?id=' + PKG;
+    $('openApp').href = isAndroid ? intentUrl(store) : 'wird://j/' + t + '/' + code;
+    /* أندرويد: نجرّب نفتح التطبيق تلقائي مرة واحدة. لو مش منزّل بنفضل في الصفحة */
+    var seen = /[?&]s=1/.test(location.search);
+    var tried = false; try { tried = sessionStorage.getItem('wird-join-' + t + code) === '1'; } catch (e) {}
+    if (isAndroid && !seen && !tried) {
+      try { sessionStorage.setItem('wird-join-' + t + code, '1'); } catch (e) {}
+      var self = location.origin + location.pathname + '?s=1';
+      setTimeout(function () { location.href = intentUrl(self); }, 250);
+    }
+  }
+  if (isIOS) { $('play').hidden = true; $('gh').hidden = true; $('openApp').hidden = true; }
+})();
+</script>
+</body>
+</html>
